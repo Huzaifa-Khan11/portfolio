@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huzaifa Khan — Portfolio</title>
+  <meta name="description" content="Portfolio website of Huzaifa Khan — Full Stack & Flutter developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0e14; --card:#11151f; --muted:#98a2b3; --text:#e6eaf2; --brand:#22c55e; --brand-2:#10b981; --ring:rgba(34,197,94,.45);
+      --light-bg:#ffffff; --light-text:#0b0e14; --light-muted:#475569; --light-card:#f8fafc;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(11,14,20,.85), rgba(11,14,20,.6));backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{font-weight:800;letter-spacing:.3px}
+    .chip{font-size:12px;padding:4px 8px;border-radius:999px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#a7f3d0}
+    .nav a{opacity:.85;margin-left:18px}
+    .nav a:hover,.nav a.active{opacity:1;color:var(--brand)}
+    .theme-toggle{border:1px solid rgba(255,255,255,.12);background:transparent;color:inherit;border-radius:12px;padding:8px 12px;cursor:pointer}
+    /* Hero */
+    .hero{padding:72px 0 36px}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+    .hero h1{font-size:40px;line-height:1.15;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#1b2130;color:var(--text);font-weight:600}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -12px var(--ring)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#051b10}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+    /* Sections */
+    section{padding:54px 0}
+    h2{font-size:26px;margin:0 0 18px}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .kpi{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.08)}
+    .kpi strong{font-size:20px}
+    /* Skills */
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .pill{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);text-align:center}
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.03)}
+    .project .thumb{height:150px;background:linear-gradient(135deg,#0ea5e9,#22c55e);opacity:.8}
+    .project .content{padding:14px}
+    .project h3{margin:0 0 6px;font-size:18px}
+    .meta{color:var(--muted);font-size:14px}
+    .project a{display:inline-block;margin-top:8px;font-weight:600;color:var(--brand)}
+    /* Contact */
+    form{display:grid;gap:12px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0f1420;color:var(--text)}
+    textarea{min-height:120px;resize:vertical}
+    .footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:14px}
+    /* Light theme */
+    .light{background:var(--light-bg);color:var(--light-text)}
+    .light .nav{background:rgba(255,255,255,.8);border-bottom:1px solid #e2e8f0}
+    .light .btn{background:#f8fafc;border-color:#e2e8f0;color:#0b0e14}
+    .light .btn.primary{color:#052e1a}
+    .light .card{background:#ffffff;border-color:#e2e8f0}
+    .light .kpi{background:#ffffff;border-color:#e2e8f0}
+    .light input,.light textarea{background:#ffffff;border-color:#e2e8f0;color:#0b0e14}
+    .light .pill{background:#ffffff;border-color:#e2e8f0}
+    .light .project{background:#ffffff;border-color:#e2e8f0}
+    .light .project .thumb{opacity:.9}
+    .light .meta{color:var(--light-muted)}
+    /* Responsive */
+    @media (max-width: 960px){
+      .grid{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr 1fr}
+      .skills{grid-template-columns:1fr 1fr}
+      .kpis{grid-template-columns:1fr 1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .hero h1{font-size:32px}
+      .projects{grid-template-columns:1fr}
+      .skills{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr 1fr}
+      .nav a{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="container nav-inner">
+        <div class="brand" style="display:flex;align-items:center;gap:10px;">
+      <!-- Profile Pic -->
+      <img src="huzaifa2.jpg" alt="Huzaifa" style="width:50px;height:60px;border-radius:57%;object-fit:cover;">
+      Huzaifa Full Stack Developer
+    </div>
+        <a href="#about" class="active">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container grid">
+      <div>
+        <h1>Hi, I'm Huzaifa Khan —<br/>Full‑Stack & Flutter Developer</h1>
+        <p>Diploma in Software Technology @ Aptech. I build clean, fast and responsive apps for mobile and web.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Contact Me</a>
+          <a class="btn" href="#projects">View Projects</a>
+        </div>
+        <div class="kpis" style="margin-top:18px">
+          <div class="kpi"><strong>10+</strong><div class="meta">UI Screens</div></div>
+          <div class="kpi"><strong>5+</strong><div class="meta">Mini Apps</div></div>
+          <div class="kpi"><strong>2+</strong><div class="meta">Internships</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3 style="margin:0 0 10px">Quick Profile</h3>
+          <ul style="margin:0;padding-left:16px;color:var(--muted)">
+            <li>📍 Karachi, Pakistan</li>
+            <li>💼 Looking for: Product/Dev Internship</li>
+            <li>🧰 Stack: HTML, CSS, JS, Flutter, .NET, SQL</li>
+            <li>🔗 LinkedIn: <a href="https://www.linkedin.com/in/huzaifa-khan-9b339a316/" target="_blank">/huzaifa-khan-9b339a316</a></li>
+          <li>✉️ Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=huzaifaaziz.h07@gmail.com" target="_blank">huzaifaaziz.h07@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>I'm a motivated developer focused on building practical apps and clean user interfaces. I'm comfortable with both frontend and backend basics and enjoy learning by shipping small projects fast.</p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="pill">HTML / CSS / JavaScript</div>
+        <div class="pill">Flutter / Dart</div>
+        <div class="pill">.NET (C#)</div>
+        <div class="pill">REST APIs</div>
+        <div class="pill">SQL / SQLite</div>
+        <div class="pill">Git & GitHub</div>
+        <div class="pill">Figma (UI Design)</div>
+        <div class="pill">Excel / Google Sheets</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="thumb" role="img" aria-label="E‑commerce app preview"></div>
+          <div class="content">
+            <h3>Mini E‑commerce App</h3>
+            <p class="meta">Flutter • State • Cart & Checkout UI</p>
+            <a href="#">View Code</a>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb" role="img" aria-label="Calculator app preview" style="background:linear-gradient(135deg,#a78bfa,#22c55e)"></div>
+          <div class="content">
+            <h3>Scientific Calculator</h3>
+            <p class="meta">HTML/CSS/JS • Keyboard Support</p>
+            <a href="#">Live Demo</a>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb" role="img" aria-label="Chat UI preview" style="background:linear-gradient(135deg,#f97316,#22c55e)"></div>
+          <div class="content">
+            <h3>Chat UI</h3>
+            <p class="meta">Flutter • Responsive • Theming</p>
+            <a href="#">View Code</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px">
+        <form id="contactForm" class="card">
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="email" id="email" placeholder="Your Email" required>
+          <textarea id="message" placeholder="Your Message" required></textarea>
+          <button class="btn primary" type="submit">Send Message</button>
+          <p id="formMsg" class="meta" style="margin:8px 0 0"></p>
+        </form>
+        <div class="card">
+          <h3 style="margin:0 0 10px">Resume</h3>
+          <p class="meta">Add a PDF of your resume and link it here.</p>
+          <a class="btn" href="Huzaifa Resume 2.pdf" id="resumeLink">Download CV (PDF)</a>
+          <div style="height:10px"></div>
+          <h3 style="margin:0 0 10px">Social</h3>
+          <p class="meta">
+  🔗 
+  <a href="hhttps://www.linkedin.com/in/huzaifa-khan-9b339a316/" target="_blank">LinkedIn</a> • 
+  <a href="https://github.com/Huzaifa-Khan11/" target="_blank">GitHub</a> • 
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=huzaifaaziz.h07@gmail.com">Email</a>
+</p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Huzaifa Khan. All rights reserved.</div>
+      <div class="meta">Built with plain HTML • CSS • JS</div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle (persist in localStorage)
+    const themeBtn = document.getElementById('themeBtn');
+    const root = document.body;
+    const saved = localStorage.getItem('theme');
+    if(saved === 'light'){ root.classList.add('light'); themeBtn.textContent = '☀️'; }
+    themeBtn.addEventListener('click', ()=>{
+      root.classList.toggle('light');
+      const light = root.classList.contains('light');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+      themeBtn.textContent = light ? '☀️' : '🌙';
+    });
+
+    // Active nav link on scroll
+    const links = document.querySelectorAll('.nav a');
+    const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+    const onScroll = () => {
+      const pos = window.scrollY + 90;
+      sections.forEach((sec,i)=>{
+        if(!sec) return;
+        const top = sec.offsetTop, bottom = top + sec.offsetHeight;
+        links[i].classList.toggle('active', pos>=top && pos<bottom);
+      });
+    };
+    document.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+
+    // Contact form (no backend — just a demo)
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      msg.textContent = 'Thanks! Your message has been noted (demo).';
+      form.reset();
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
